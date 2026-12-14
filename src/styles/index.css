@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/*
+ * Roobert — Displaay Type Foundry (https://displaay.net/typeface/roobert)
+ * Place licensed .woff2 webfont files in /public/fonts/ to activate Roobert automatically.
+ * Falls back cleanly to Plus Jakarta Sans (geometric neo-grotesk) until files are added.
+ */
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/Roobert-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/Roobert-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/Roobert-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/Roobert-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-serif: "Roobert", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Roobert", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-gold: #C8921A;
+  --color-gold-light: #E3B23C;
+  --color-gold-dark: #9A6A10;
+  --color-navy: #14213D;
+  --color-navy-deep: #0E172B;
+  --color-body: #2B3245;
+  --color-cream: #FAF8F3;
+  --color-gold-tint: #F6EBD0;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-body);
+    background-color: var(--color-cream);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Primary Gold Gradient Button per ISPMC Brand System */
+.btn-gold {
+  background: linear-gradient(135deg, #E3B23C 0%, #C8921A 52%, #9A6A10 100%);
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 14px 28px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+  box-shadow: 0 4px 14px rgba(200, 146, 26, 0.22);
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(154, 106, 16, 0.3);
+  filter: brightness(1.04);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-gold-outline {
+  border: 1.5px solid #C8921A;
+  color: #9A6A10;
+  background-color: transparent;
+  border-radius: 8px;
+  padding: 13px 27px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-outline:hover {
+  background-color: #C8921A;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(200, 146, 26, 0.2);
+}
+
+.btn-gold-outline-dark {
+  border: 1.5px solid #E3B23C;
+  color: #E3B23C;
+  background-color: transparent;
+  border-radius: 8px;
+  padding: 13px 27px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-outline-dark:hover {
+  background-color: #E3B23C;
+  color: #14213D;
+  transform: translateY(-2px);
+}
+
+/* Editorial Eyebrow Label */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #9A6A10;
+}
+
+@media (min-width: 768px) {
+  .eyebrow {
+    font-size: 13px;
+  }
+}
+
+.eyebrow-light {
+  color: #E3B23C;
+}
+
+/* Architectural Card Hover Accent */
+.ispmc-card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 146, 26, 0.22);
+  box-shadow: 0 2px 12px rgba(20, 33, 61, 0.04);
+  position: relative;
+  overflow: hidden;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
+}
+
+.ispmc-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #E3B23C, #C8921A, #9A6A10);
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.ispmc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(20, 33, 61, 0.08);
+  border-color: rgba(200, 146, 26, 0.45);
+}
+
+.ispmc-card:hover::before {
+  opacity: 1;
+}
+
+/* Subtle Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #C8921A;
+  outline-offset: 3px;
+}
+
+
+/* ── Hero animated mesh gradient (warm ISPMC palette) ── */
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.9;
+  will-change: transform;
+}
+.hero-blob-1 { width: 60vw; height: 60vw; left: -15vw; top: -20vw; background: #E8836B; animation: blobA 22s ease-in-out infinite alternate; }
+.hero-blob-2 { width: 50vw; height: 50vw; right: -12vw; top: -10vw; background: #F6D46A; animation: blobB 26s ease-in-out infinite alternate; }
+.hero-blob-3 { width: 45vw; height: 45vw; left: 25vw; top: 20vh; background: #F3A65A; animation: blobC 20s ease-in-out infinite alternate; }
+.hero-blob-4 { width: 38vw; height: 38vw; right: 5vw; bottom: -15vw; background: #9CC9E8; animation: blobA 28s ease-in-out infinite alternate-reverse; }
+.hero-blob-5 { width: 30vw; height: 30vw; left: 5vw; bottom: -10vw; background: #B8DDB0; opacity: 0.75; animation: blobB 24s ease-in-out infinite alternate-reverse; }
+.hero-blob-6 { width: 28vw; height: 28vw; right: 30vw; top: -8vw; background: #F2A7B8; opacity: 0.7; animation: blobC 30s ease-in-out infinite alternate-reverse; }
+
+@keyframes blobA {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(12vw, 8vh) scale(1.15); }
+  100% { transform: translate(-6vw, 14vh) scale(0.95); }
+}
+@keyframes blobB {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-14vw, 10vh) scale(0.9); }
+  100% { transform: translate(-4vw, -6vh) scale(1.2); }
+}
+@keyframes blobC {
+  0% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(8vw, -12vh) scale(1.25); }
+  100% { transform: translate(-10vw, 6vh) scale(0.9); }
+}
+
+.hero-grain {
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
