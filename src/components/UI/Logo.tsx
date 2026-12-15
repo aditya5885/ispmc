@@ -26,36 +26,37 @@ export const Logo: React.FC<LogoProps> = ({
       <img
         src={logoFull}
         alt="ISPMC — Integrated Services & Project Management Consultancy"
-        className={`h-auto w-[180px] md:w-[210px] select-none ${className}`}
+        className={`h-auto w-[110px] md:w-[130px] select-none ${className}`}
         draggable={false}
       />
     );
   }
 
   return (
-    <div className={`inline-flex items-center gap-2.5 md:gap-3 select-none ${className}`}>
+    <div className={`inline-flex items-center select-none ${className}`}>
       <img
         src={logoMark}
         alt=""
         aria-hidden="true"
-        className="h-11 w-11 md:h-[52px] md:w-[52px] shrink-0"
+        className="h-10 w-10 md:h-12 md:w-12 shrink-0"
         draggable={false}
       />
-      <div className="flex flex-col justify-center min-w-0">
-        <img
-          src={logoWordmark}
-          alt="ISPMC"
-          className="h-[22px] md:h-[26px] w-auto"
-          draggable={false}
-        />
-        {showDescriptor && (
-          <span className="hidden sm:block mt-1 text-[7.5px] md:text-[8px] font-medium uppercase tracking-[0.2em] leading-[1.35] text-[#14213D] whitespace-nowrap">
-            Integrated Services &amp; Project
+      <img
+        src={logoWordmark}
+        alt="ISPMC"
+        className="ml-2.5 md:ml-3 h-[20px] md:h-[24px] w-auto"
+        draggable={false}
+      />
+      {showDescriptor && (
+        <>
+          <span className="hidden xl:block mx-4 h-9 w-px bg-[#C8921A]/45" aria-hidden="true" />
+          <span className="hidden xl:block text-[9px] font-medium uppercase tracking-[0.18em] leading-[1.6] text-[#14213D]/75 whitespace-nowrap">
+            Integrated Services &amp;
             <br />
-            Management Consultancy
+            Project Management Consultancy
           </span>
-        )}
-      </div>
+        </>
+      )}
     </div>
   );
 };
