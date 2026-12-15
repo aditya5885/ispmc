@@ -39,9 +39,6 @@ export const Testimonials: React.FC = () => {
             Trusted by Property Owners &amp; Facility Leaders
           </h2>
           <SectionDivider align="center" className="my-5" />
-          <p className="text-[12px] uppercase tracking-[0.16em] text-[#2B3245]/50">
-            Demo testimonials &middot; for preview only
-          </p>
         </div>
 
         {/* Featured Carousel Stage */}

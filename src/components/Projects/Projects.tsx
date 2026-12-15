@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Expand, Info, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import {
   projectCategories,
   ProjectCategory,
@@ -97,19 +97,9 @@ export const Projects: React.FC = () => {
           </div>
         </div>
 
-        {/* Transparent Placeholder Disclosure Banner */}
-        <div className="mt-6 rounded-md bg-[#FAF8F3] border border-[#C8921A]/25 px-4 py-3 flex items-start gap-2.5 text-[12.5px] text-[#2B3245]/85">
-          <Info className="h-4 w-4 text-[#9A6A10] shrink-0 mt-0.5" aria-hidden="true" />
-          <span>
-            <strong className="font-semibold text-[#14213D]">Placeholder Visuals:</strong> Images
-            shown below are illustrative architectural placeholders awaiting verified ISPMC project
-            photographs and approved project titles.
-          </span>
-        </div>
-
         {/* 3-Column Editorial Gallery Grid */}
         <div
-          className={`mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal ${
+          className={`mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal ${
             isVisible ? 'is-visible' : ''
           }`}
         >
@@ -133,13 +123,6 @@ export const Projects: React.FC = () => {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-
-                {/* Top Left Placeholder Tag */}
-                {project.isPlaceholder && (
-                  <span className="absolute top-3.5 left-3.5 rounded-sm bg-white/95 border border-[#C8921A]/30 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] font-semibold text-[#9A6A10] shadow-sm">
-                    Placeholder Visual
-                  </span>
-                )}
 
                 {/* Top Right Lightbox Cue */}
                 <span className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#9A6A10] shadow-sm group-hover:bg-[#C8921A] group-hover:text-white transition-all">

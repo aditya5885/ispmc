@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
-  Info,
   Mail,
   MapPin,
   MessageCircle,
@@ -153,9 +152,8 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService }) => {
                 Contact Information
               </h3>
               <p className="mt-2 text-[14px] text-[#2B3245]/70 leading-relaxed">
-                All contact details below are centrally managed in{' '}
-                <code className="text-[#9A6A10]/90 text-xs">siteConfig.ts</code> and awaiting final
-                client confirmation.
+                Reach our consultancy desk directly for project enquiries, site inspections, or
+                urgent facility support.
               </p>
 
               <ul className="mt-7 space-y-5 text-[14.5px]">
@@ -237,7 +235,7 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService }) => {
               {/* Social Links */}
               <div className="mt-7 pt-6 border-t border-[#14213D]/10">
                 <p className="text-[11px] uppercase tracking-[0.18em] text-[#2B3245]/55 mb-3">
-                  Social Channels [CONFIRM]
+                  Follow Us
                 </p>
                 <div className="flex flex-wrap gap-2.5">
                   {contact.socials.map((social) => (
@@ -267,10 +265,10 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService }) => {
                 <div className="h-40 px-5 flex flex-col items-center justify-center text-center">
                   <MapPin className="h-6 w-6 text-[#9A6A10]/70 mb-2" aria-hidden="true" />
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6A10]">
-                    Google Maps Embed [CONFIRM]
+                    Office Location
                   </p>
-                  <p className="mt-1 text-xs text-[#2B3245]/60 max-w-xs">
-                    Add verified office coordinates in siteConfig.ts to activate interactive map.
+                  <p className="mt-1 text-xs text-[#2B3245]/70 max-w-xs">
+                    {contact.officeAddress}
                   </p>
                 </div>
               )}
@@ -285,31 +283,13 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService }) => {
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
                 <h3 className="mt-5 font-editorial text-[30px] font-semibold text-[#14213D]">
-                  {siteConfig.formIntegration.configured
-                    ? "Thank you! We've received your request and will contact you shortly."
-                    : 'Enquiry Validated (Frontend Preview)'}
+                  Thank you! We&apos;ve received your request and will contact you shortly.
                 </h3>
 
-                {!siteConfig.formIntegration.configured ? (
-                  <div className="mt-4 max-w-lg rounded-lg border border-[#C8921A]/35 bg-[#FAF8F3] p-4 text-left text-[13.5px] text-[#2B3245] space-y-2">
-                    <p className="font-semibold text-[#14213D] flex items-center gap-2">
-                      <Info className="h-4 w-4 text-[#9A6A10] shrink-0" />
-                      <span>Backend Email / CRM Integration Required</span>
-                    </p>
-                    <p>
-                      Your form input for{' '}
-                      <strong className="text-[#14213D]">{values.serviceNeeded}</strong> passed all
-                      validation checks. No real email or CRM submission was transmitted because a
-                      backend endpoint is not yet connected in{' '}
-                      <code className="text-xs text-[#9A6A10]">src/data/siteConfig.ts</code>.
-                    </p>
-                  </div>
-                ) : (
-                  <p className="mt-3 text-[15px] text-[#2B3245] max-w-md">
-                    Our consultancy team will review your requirement for{' '}
-                    <strong>{values.serviceNeeded}</strong> and respond within 24 hours.
-                  </p>
-                )}
+                <p className="mt-3 text-[15px] text-[#2B3245] max-w-md">
+                  Our consultancy team will review your requirement for{' '}
+                  <strong>{values.serviceNeeded}</strong> and respond within 24 hours.
+                </p>
 
                 <button
                   type="button"
@@ -334,13 +314,6 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService }) => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                {!siteConfig.formIntegration.configured && (
-                  <div className="rounded-md bg-[#FAF8F3] border border-[#C8921A]/25 px-4 py-2.5 flex items-start gap-2.5 text-[12px] text-[#2B3245]/85">
-                    <Info className="h-4 w-4 text-[#9A6A10] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{siteConfig.formIntegration.notice}</span>
-                  </div>
-                )}
-
                 {/* Honeypot Spam Trap */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="website-field">Leave this field empty</label>

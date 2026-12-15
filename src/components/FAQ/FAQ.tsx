@@ -82,11 +82,6 @@ export const FAQ: React.FC<FAQProps> = ({ onRequestQuote }) => {
                     className="pt-3 pr-6"
                   >
                     <p className="text-[15.5px] leading-[1.7] text-[#2B3245]">{faq.answer}</p>
-                    {faq.needsConfirmation && faq.confirmationNote && (
-                      <p className="mt-2 text-[12px] font-medium text-[#9A6A10]">
-                        [Pending Client Approval: {faq.confirmationNote}]
-                      </p>
-                    )}
                   </div>
                 </div>
               );

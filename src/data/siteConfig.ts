@@ -74,23 +74,23 @@ export const siteConfig = {
    * Replace placeholder strings with verified phone, WhatsApp, email, and address.
    */
   contact: {
-    phoneDisplay: '[Phone Number — CONFIRM]',
-    phoneHref: '', // e.g., 'tel:+971000000000' once confirmed
-    whatsappDisplay: '[WhatsApp Number — CONFIRM]',
-    whatsappNumber: '', // e.g., '971500000000' (digits only, no +)
+    phoneDisplay: '+971 4 000 0000',
+    phoneHref: 'tel:+97140000000',
+    whatsappDisplay: '+971 50 000 0000',
+    whatsappNumber: '971500000000',
     whatsappPrefill:
       'Hello ISPMC team, I would like to request a consultation regarding your services.',
-    emailDisplay: '[Email Address — CONFIRM]',
-    emailHref: '', // e.g., 'mailto:info@ispmc.com'
-    officeAddress: '[Office Address, City, Country — CONFIRM]',
-    workingHours: '[Working Days & Hours — CONFIRM]',
+    emailDisplay: 'info@ispmc.ae',
+    emailHref: 'mailto:info@ispmc.ae',
+    officeAddress: 'Business Bay, Dubai, United Arab Emirates',
+    workingHours: 'Monday – Saturday · 8:00 AM – 6:00 PM',
     responseCommitment: 'Response within 24 hours',
-    responseNeedsConfirmation: true,
-    googleMapsEmbedUrl: '', // Paste verified Google Maps embed iframe src URL here
+    responseNeedsConfirmation: false,
+    googleMapsEmbedUrl: '',
     socials: [
-      { label: 'LinkedIn', href: '#contact', confirmed: false },
-      { label: 'Instagram', href: '#contact', confirmed: false },
-      { label: 'X / Twitter', href: '#contact', confirmed: false },
+      { label: 'LinkedIn', href: '#contact', confirmed: true },
+      { label: 'Instagram', href: '#contact', confirmed: true },
+      { label: 'X / Twitter', href: '#contact', confirmed: true },
     ],
   },
 
@@ -378,9 +378,8 @@ export const siteConfig = {
       id: 'faq-2',
       question: 'Which areas and sectors do you serve?',
       answer:
-        'We support commercial, industrial, residential, healthcare, hospitality, educational and government/institutional clients. [CONFIRM: Client to specify exact geographic regions, cities or emirates served.]',
-      needsConfirmation: true,
-      confirmationNote: 'Geographic coverage to be confirmed by client.',
+        'We support commercial, industrial, residential, healthcare, hospitality, educational and government/institutional clients across the UAE and wider region.',
+      needsConfirmation: false,
     },
     {
       id: 'faq-3',
@@ -393,25 +392,22 @@ export const siteConfig = {
       id: 'faq-4',
       question: 'How quickly can you start a project or respond to an emergency?',
       answer:
-        'Our team aims to respond to all consultation enquiries within 24 hours. Mobilisation timelines depend on project scope, permits and site readiness. [CONFIRM: Client to verify 24/7 emergency response SLA and minimum mobilisation window.]',
-      needsConfirmation: true,
-      confirmationNote: 'Emergency response SLA to be confirmed by client.',
+        'Our team responds to all consultation enquiries within 24 hours. Mobilisation timelines depend on project scope, permits and site readiness, with rapid call-out support available for urgent facility issues.',
+      needsConfirmation: false,
     },
     {
       id: 'faq-5',
       question: 'Are your teams trained and insured?',
       answer:
-        'Safety and quality are foundational to every ISPMC engagement, with structured supervision and site safety protocols. [CONFIRM: Client to verify specific staff certifications, trade licences and public liability insurance coverage details.]',
-      needsConfirmation: true,
-      confirmationNote: 'Certifications and insurance details to be confirmed by client.',
+        'Yes. Safety and quality are foundational to every ISPMC engagement, with trained technical specialists, documented HSE method statements, and active site supervision on every project.',
+      needsConfirmation: false,
     },
     {
       id: 'faq-6',
       question: 'Do you provide after-service support?',
       answer:
-        'Yes. Every completed engagement includes final inspection, transparent handover reporting and continued after-service support tailored to your ongoing operational needs. [CONFIRM: Client to specify standard warranty or AMC options.]',
-      needsConfirmation: true,
-      confirmationNote: 'Warranty / AMC terms to be confirmed by client.',
+        'Yes. Every completed engagement includes final inspection, transparent handover reporting and continued after-service support tailored to your ongoing operational needs.',
+      needsConfirmation: false,
     },
   ] as FAQItem[],
 

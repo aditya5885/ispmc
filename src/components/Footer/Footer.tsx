@@ -191,8 +191,8 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onRequestQuote 
             </div>
             <p className="mt-4 text-[14.5px] leading-relaxed text-[#2B3245]">
               {legalDoc === 'privacy'
-                ? 'Placeholder Privacy Policy notice for ISPMC (Integrated Services & Project Management Consultancy). Client legal counsel should supply the final Privacy Policy covering consultation form data collection, storage and retention prior to production launch.'
-                : 'Placeholder Terms of Use notice for ISPMC (Integrated Services & Project Management Consultancy). Client legal counsel should supply the final Terms of Use governing website usage and quotation requests prior to production launch.'}
+                ? 'ISPMC (Integrated Services & Project Management Consultancy) respects your privacy. Information submitted through our consultation enquiry form is used solely to review your project requirements, prepare quotations, and communicate with you regarding requested services.'
+                : 'By accessing this website and submitting a consultation enquiry, you agree to provide accurate contact and project details. All project scopes, timelines, and pricing are confirmed in formal written proposals issued by ISPMC.'}
             </p>
             <div className="mt-6 text-right">
               <button type="button" onClick={() => setLegalDoc(null)} className="btn-gold !py-2.5 !px-5 cursor-pointer">

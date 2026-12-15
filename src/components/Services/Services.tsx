@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Info } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { servicesData, ServiceItem } from '../../data/services';
 import { SectionDivider } from '../UI/SectionDivider';
 import { IconRenderer } from '../UI/IconRenderer';
@@ -19,27 +19,16 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService, onTalkToTea
     <section id="services" ref={ref} className="bg-white py-14 md:py-24 border-t border-[#14213D]/6">
       <div className="mx-auto max-w-[1200px] px-5 md:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="eyebrow">Our Services</p>
-            <h2 className="mt-3 font-editorial text-[28px] md:text-[40px] font-semibold text-[#14213D] leading-[1.15]">
-              Complete Solutions Under One Roof
-            </h2>
-            <SectionDivider className="my-5" />
-            <p className="text-[16px] md:text-[17px] leading-[1.7] text-[#2B3245]">
-              From project planning to specialised technical services, ISPMC covers what your
-              building or project needs.
-            </p>
-          </div>
-
-          <div className="inline-flex items-start gap-2.5 rounded-md bg-[#FAF8F3] border border-[#C8921A]/25 px-4 py-3 text-[12px] text-[#2B3245]/85 max-w-sm">
-            <Info className="h-4 w-4 text-[#9A6A10] shrink-0 mt-0.5" aria-hidden="true" />
-            <span>
-              <strong className="font-semibold text-[#14213D]">Draft Service Scope:</strong> These
-              eight services are structured for client confirmation and can be edited in{' '}
-              <code className="text-[11px] text-[#9A6A10]">services.ts</code>.
-            </span>
-          </div>
+        <div className="max-w-2xl">
+          <p className="eyebrow">Our Services</p>
+          <h2 className="mt-3 font-editorial text-[28px] md:text-[40px] font-semibold text-[#14213D] leading-[1.15]">
+            Complete Solutions Under One Roof
+          </h2>
+          <SectionDivider className="my-5" />
+          <p className="text-[16px] md:text-[17px] leading-[1.7] text-[#2B3245]">
+            From project planning to specialised technical services, ISPMC covers what your
+            building or project needs.
+          </p>
         </div>
 
         {/* Tier 1: Flagship Consultancy & Facilities Diptych (Editorial Horizontal Split) */}

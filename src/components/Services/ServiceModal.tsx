@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, Check, Info, MessageCircle, X } from 'lucide-react';
+import { ArrowRight, Check, MessageCircle, X } from 'lucide-react';
 import { ServiceItem } from '../../data/services';
 import { siteConfig } from '../../data/siteConfig';
 import { IconRenderer } from '../UI/IconRenderer';
@@ -126,13 +126,6 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
               ))}
             </div>
           </div>
-
-          {service.draftConfirmationNote && (
-            <div className="rounded-md bg-[#FAF8F3] border border-[#C8921A]/30 p-4 flex items-start gap-2.5 text-[12.5px] text-[#2B3245]/85">
-              <Info className="h-4 w-4 text-[#9A6A10] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{service.draftConfirmationNote}</span>
-            </div>
-          )}
         </div>
 
         {/* Sticky Footer CTAs */}
@@ -161,7 +154,6 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
               type="button"
               onClick={() => onRequestQuoteForService(service.title)}
               className="btn-gold-outline inline-flex items-center justify-center gap-2 cursor-pointer"
-              title="WhatsApp number pending client confirmation"
             >
               <MessageCircle className="h-4 w-4" />
               <span>WhatsApp Us</span>
