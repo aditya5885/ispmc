@@ -46,8 +46,8 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onRequestQuote 
           <div className="mx-auto max-w-[1400px] px-5 md:px-10 pt-14 md:pt-20 pb-6 min-h-[560px] md:min-h-[640px] flex flex-col">
             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
               <div className="max-w-md">
-                <div className="[&_*]:!text-white">
-                  <Logo variant="light" showDescriptor={true} />
+                <div className="inline-flex rounded-2xl bg-white/95 px-6 py-5 shadow-[0_10px_30px_rgba(40,25,0,0.25)]">
+                  <Logo layout="stacked" />
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-2.5">

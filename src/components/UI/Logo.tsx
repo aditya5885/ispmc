@@ -1,85 +1,61 @@
 import React from 'react';
+import logoMark from '../../assets/images/logo-mark.png';
+import logoWordmark from '../../assets/images/logo-wordmark.png';
+import logoFull from '../../assets/images/logo-full.png';
 
 interface LogoProps {
+  /** horizontal = mark + wordmark (header); stacked = full official logo (footer) */
+  layout?: 'horizontal' | 'stacked';
+  /** kept for backwards compatibility; colours come from the official artwork */
   variant?: 'dark' | 'light';
   showDescriptor?: boolean;
   className?: string;
 }
 
 /**
- * ISPMC Brand Logo
- * Built from the Brand & Visual System spec:
- * gold gradient circle-and-arrow mark, serif wordmark, spaced sans-serif descriptor.
- * To swap in a client-supplied PNG/SVG file later, replace the markup inside this component.
+ * ISPMC official logo (client-supplied artwork).
+ * Source files: src/assets/images/logo-full.png, logo-mark.png, logo-wordmark.png
  */
 export const Logo: React.FC<LogoProps> = ({
-  variant = 'dark',
+  layout = 'horizontal',
   showDescriptor = true,
   className = '',
 }) => {
-  const wordmarkColor = variant === 'light' ? 'text-white' : 'text-[#14213D]';
-  const descriptorColor = variant === 'light' ? 'text-[#E3B23C]/90' : 'text-[#9A6A10]';
+  if (layout === 'stacked') {
+    return (
+      <img
+        src={logoFull}
+        alt="ISPMC — Integrated Services & Project Management Consultancy"
+        className={`h-auto w-[180px] md:w-[210px] select-none ${className}`}
+        draggable={false}
+      />
+    );
+  }
 
   return (
-    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
-      <svg
-        width="46"
-        height="46"
-        viewBox="0 0 64 64"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0 h-11 w-11 md:h-12 md:w-12"
+    <div className={`inline-flex items-center gap-2.5 md:gap-3 select-none ${className}`}>
+      <img
+        src={logoMark}
+        alt=""
         aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id={`ispmcLogoGrad-${variant}`} x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#E3B23C" />
-            <stop offset="50%" stopColor="#C8921A" />
-            <stop offset="100%" stopColor="#9A6A10" />
-          </linearGradient>
-        </defs>
-        <circle
-          cx="32"
-          cy="32"
-          r="26"
-          stroke={`url(#ispmcLogoGrad-${variant})`}
-          strokeWidth="2.2"
-          strokeDasharray="136 28"
-          strokeLinecap="round"
+        className="h-11 w-11 md:h-[52px] md:w-[52px] shrink-0"
+        draggable={false}
+      />
+      <div className="flex flex-col justify-center min-w-0">
+        <img
+          src={logoWordmark}
+          alt="ISPMC"
+          className="h-[22px] md:h-[26px] w-auto"
+          draggable={false}
         />
-        <circle
-          cx="32"
-          cy="32"
-          r="19"
-          stroke={`url(#ispmcLogoGrad-${variant})`}
-          strokeWidth="1"
-          strokeOpacity="0.45"
-        />
-        <path
-          d="M21 43L43 21M43 21H27M43 21V37"
-          stroke={`url(#ispmcLogoGrad-${variant})`}
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="19" cy="45" r="2.6" fill="#C8921A" />
-      </svg>
-
-      <div className="flex flex-col leading-none min-w-0">
-        <span
-          className={`font-editorial text-[24px] sm:text-[26px] md:text-[30px] font-bold tracking-[0.14em] leading-none ${wordmarkColor}`}
-        >
-          ISPMC
-        </span>
         {showDescriptor && (
-          <span
-            className={`hidden sm:block mt-1 text-[8px] md:text-[8.5px] font-semibold uppercase tracking-[0.2em] leading-tight whitespace-nowrap ${descriptorColor}`}
-          >
-            Integrated Services &amp; Project Management
+          <span className="hidden sm:block mt-1 text-[7.5px] md:text-[8px] font-medium uppercase tracking-[0.2em] leading-[1.35] text-[#14213D] whitespace-nowrap">
+            Integrated Services &amp; Project
+            <br />
+            Management Consultancy
           </span>
         )}
       </div>
     </div>
   );
 };
-
