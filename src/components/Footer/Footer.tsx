@@ -25,28 +25,29 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onRequestQuote 
   return (
     <>
       <footer aria-label="Site footer">
-        {/* ── Image band: photo stays clear on the right, text sits on the soft sky at left ── */}
-        <div className="relative isolate overflow-hidden text-white">
+        {/* ── Image band: bright golden-hour ambience with light bottom shade & bright gold ISPMC ── */}
+        <div className="relative isolate overflow-hidden text-[#14213D]">
           <img
             src={footerImg}
             alt="ISPMC technicians carrying out rope access facade work and a rooftop inspection at golden hour"
             loading="lazy"
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[75%_45%]"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[75%_45%] brightness-110 saturate-110"
           />
-          {/* Gradient only on the left (behind text) and at the very bottom (behind wordmark) */}
+          {/* Soft warm light wash on the left for text legibility */}
           <div
-            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#3D2805]/70 via-[#3D2805]/25 via-45% to-transparent"
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#FAF8F3]/92 via-[#FAF8F3]/60 via-45% to-transparent"
             aria-hidden="true"
           />
+          {/* Light warm shade at the bottom blending into the link strip */}
           <div
-            className="absolute inset-x-0 bottom-0 h-1/3 -z-10 bg-gradient-to-t from-[#3D2805]/45 to-transparent"
+            className="absolute inset-x-0 bottom-0 h-2/5 -z-10 bg-gradient-to-t from-[#FAF8F3] via-[#FAF8F3]/75 to-transparent"
             aria-hidden="true"
           />
 
           <div className="mx-auto max-w-[1400px] px-5 md:px-10 pt-14 md:pt-20 pb-6 min-h-[560px] md:min-h-[640px] flex flex-col">
             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
               <div className="max-w-md">
-                <Logo layout="stacked" className="brightness-0 invert drop-shadow-[0_2px_10px_rgba(40,25,0,0.35)]" />
+                <Logo layout="stacked" />
 
                 <div className="mt-6 flex flex-wrap gap-2.5">
                   <a href={contact.emailHref || '#contact'} className={pill}>
@@ -68,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onRequestQuote 
                   </a>
                 </div>
 
-                <p className="mt-5 text-[15.5px] leading-[1.65] text-white [text-shadow:0_1px_10px_rgba(40,25,0,0.6)]">
+                <p className="mt-5 text-[15.5px] leading-[1.65] text-[#14213D]/90 font-medium">
                   One accountable partner for project management, facilities management and
                   specialised technical services across commercial, industrial, residential and
                   institutional sites.
@@ -78,16 +79,16 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onRequestQuote 
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="self-start inline-flex items-center gap-2 rounded-full bg-[#FFD54A] hover:bg-[#FFE07A] px-7 py-4 text-[15px] md:text-[16px] font-semibold text-[#14213D] shadow-[0_10px_30px_rgba(110,70,0,0.25)] transition-all hover:-translate-y-0.5 cursor-pointer"
+                className="self-start inline-flex items-center gap-2 rounded-full bg-[#FFD54A] hover:bg-[#FFE07A] px-7 py-4 text-[15px] md:text-[16px] font-semibold text-[#14213D] shadow-[0_10px_30px_rgba(200,146,26,0.25)] transition-all hover:-translate-y-0.5 cursor-pointer"
               >
                 Request a Free Consultation
                 <ArrowUpRight className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Oversized wordmark anchored to the bottom of the image band */}
+            {/* Oversized bright golden ISPMC wordmark over the light bottom shade */}
             <div className="mt-auto pt-10 select-none pointer-events-none" aria-hidden="true">
-              <p className="font-editorial font-bold text-white/95 text-center whitespace-nowrap leading-[0.8] tracking-[-0.05em] text-[24vw] xl:text-[320px] [text-shadow:0_4px_40px_rgba(40,25,0,0.3)]">
+              <p className="font-editorial font-bold text-center whitespace-nowrap leading-[0.8] tracking-[-0.05em] text-[24vw] xl:text-[320px] bg-gradient-to-b from-[#FFD54A] via-[#E3B23C] to-[#C8921A] bg-clip-text text-transparent drop-shadow-[0_6px_28px_rgba(200,146,26,0.22)]">
                 ISPMC
               </p>
             </div>
