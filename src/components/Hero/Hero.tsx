@@ -13,8 +13,8 @@ interface HeroProps {
  */
 export const Hero: React.FC<HeroProps> = ({ onRequestQuote, onExploreServices }) => {
   return (
-    <section id="home" className="bg-white px-2.5 md:px-3 pt-[76px] md:pt-[84px] pb-2.5 md:pb-3">
-      <div className="hero-card relative isolate overflow-hidden rounded-[20px] md:rounded-[26px] min-h-[calc(100svh-90px)] md:min-h-[calc(100svh-100px)] flex flex-col justify-between px-6 md:px-12 pt-12 md:pt-16 pb-24 sm:pb-12 text-white">
+    <section id="home" className="bg-white px-2.5 md:px-3 pt-[94px] sm:pt-[102px] md:pt-[116px] pb-2.5 md:pb-3">
+      <div className="hero-card relative isolate overflow-hidden rounded-[20px] md:rounded-[26px] min-h-[calc(100svh-104px)] md:min-h-[calc(100svh-128px)] flex flex-col justify-between px-6 md:px-12 pt-12 md:pt-16 pb-24 sm:pb-12 text-white">
         {/* Animated mesh gradient */}
         <div className="absolute inset-0 -z-10 bg-[#F2B866]" aria-hidden="true">
           <span className="hero-blob hero-blob-1" />

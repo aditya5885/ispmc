@@ -18,8 +18,8 @@ export const Logo: React.FC<LogoProps> = ({
 }) => {
   const sizeClass =
     size === 'footer'
-      ? 'h-24 md:h-28 w-auto'
-      : 'h-12 md:h-14 w-auto';
+      ? 'h-40 sm:h-44 md:h-52 w-auto'
+      : 'h-[72px] sm:h-[80px] md:h-[92px] w-auto';
 
   return (
     <img
