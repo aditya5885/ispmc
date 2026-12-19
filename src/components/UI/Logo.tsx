@@ -1,33 +1,32 @@
 import React from 'react';
-import logoMark from '../../assets/images/logo-mark.png';
-import logoWordmark from '../../assets/images/logo-wordmark.png';
+import logoFull from '../../assets/images/logo-full.png';
 
 interface LogoProps {
   /** kept for backwards compatibility; colours come from the official artwork */
   variant?: 'dark' | 'light';
   showDescriptor?: boolean;
+  size?: 'header' | 'footer';
   className?: string;
 }
 
 /**
- * ISPMC official logo — emblem + ISPMC wordmark only.
+ * ISPMC official logo — uses src/assets/images/logo-full.png across header and footer.
  */
-export const Logo: React.FC<LogoProps> = ({ className = '' }) => {
+export const Logo: React.FC<LogoProps> = ({
+  size = 'header',
+  className = '',
+}) => {
+  const sizeClass =
+    size === 'footer'
+      ? 'h-24 md:h-28 w-auto'
+      : 'h-12 md:h-14 w-auto';
+
   return (
-    <div className={`inline-flex items-center select-none ${className}`}>
-      <img
-        src={logoMark}
-        alt=""
-        aria-hidden="true"
-        className="h-10 w-10 md:h-12 md:w-12 shrink-0"
-        draggable={false}
-      />
-      <img
-        src={logoWordmark}
-        alt="ISPMC"
-        className="ml-2.5 md:ml-3 h-[20px] md:h-[24px] w-auto"
-        draggable={false}
-      />
-    </div>
+    <img
+      src={logoFull}
+      alt="ISPMC — Integrated Services & Project Management Consultancy"
+      className={`${sizeClass} object-contain select-none shrink-0 ${className}`}
+      draggable={false}
+    />
   );
 };
